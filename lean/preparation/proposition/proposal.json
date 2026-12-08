@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "H_k(x)=\\sum_{r=0}^{\\lfloor k/2\\rfloor}",
+      "id": "physicists-hermite",
+      "lean_fragment": "∑ r ∈ range (k / 2 + 1), Polynomial.monomial (k - 2 * r)\n    ((-1 : ℚ) ^ r * k.factorial * 2 ^ (k - 2 * r) /\n      (r.factorial * (k - 2 * r).factorial))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly two exponents attain the maximum of $|[x^j]H_k|$",
+      "id": "exact-absolute-maximum-tie",
+      "lean_fragment": "j ≤ k ∧ ∀ i : ℕ, i ≤ k →\n    |(a381737Hermite k).coeff i| ≤ |(a381737Hermite k).coeff j|\n\n/-- Exactly two distinct exponents attain that maximum. -/\ndef a381737HasExactlyTwo (k : ℕ) : Prop :=\n  ∃ u v : ℕ, u < v ∧ ∀ j : ℕ, a381737IsAbsMax k j ↔ j = u ∨ j = v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "List in increasing order all nonnegative orders $k$",
+      "id": "one-based-exhaustive-enumeration",
+      "lean_fragment": "∃ a : ℤ → ℕ,\n    (∀ n : ℤ, 1 ≤ n → 0 < a n) ∧\n    (∀ n m : ℤ, 1 ≤ n → n < m → a n < a m) ∧\n    (∀ k : ℕ, a381737HasExactlyTwo k ↔ ∃! n : ℤ, 1 ≤ n ∧ k = a n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)=a(n-1)+2a(n-2)-2a(n-3)-a(n-4)+a(n-5).",
+      "id": "fifth-lag-recurrence",
+      "lean_fragment": "∀ n : ℤ, 6 ≤ n →\n      (a n : ℤ) = (a (n - 1) : ℤ) + 2 * (a (n - 2) : ℤ) -\n        2 * (a (n - 3) : ℤ) - (a (n - 4) : ℤ) + (a (n - 5) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9abb572d39d19401acde5319e934e3918777fecb",
+  "reading": {
+    "en": {
+      "contribution": "The target states Conjecture 2 for the full increasing one-based enumeration and all indices from six onward. It uses the exact Hermite coefficients and integer arithmetic.",
+      "credit": "Mike Sheppard introduced the recurrence on 5 March 2025 in OEIS A381737 revision 2. Omar E. Pol numbered it Conjecture 2 in revision 24. Revision 28 preserves the statement and Jinyuan Wang’s finite check. Haobo Ma and Wenlin Zhang gave the written proof in their Zenodo v3 note, §3, p. 4, Theorem 3 and equations (11)–(13), DOI 10.5281/zenodo.23957586. TrureTuring supplied the Lean proof at commit dd00a190971a4162f6412ee7601c5951db55ab4e, HermiteTieRecurrence.result.",
+      "motivation": "The orders with two equal absolute coefficient maxima form a sequence defined directly by physicists’ Hermite polynomials. The conjecture relates each later qualifying order to the preceding five.",
+      "statement": "List in increasing order all nonnegative orders $k$ of the physicists’ Hermite polynomials $H_k$ for which exactly two exponents attain the maximum of $|[x^j]H_k|$ over $0\\le j\\le k$. Let $a(n)$ denote the $n$th element of this list. Conjecture 2 asserts that the list has an element at every positive index and that for every integer $n\\ge 6$,\n\n$$\na(n)=a(n-1)+2a(n-2)-2a(n-3)-a(n-4)+a(n-5).\n$$",
+      "title": "Sheppard’s recurrence conjecture for Hermite coefficient ties (OEIS A381737, Conjecture 2)"
+    },
+    "zh": {
+      "contribution": "形式化 OEIS A381737 第 2 条猜想的完整范围，涵盖按递增顺序从 1 开始的穷尽枚举和所有从 6 开始的递推实例。系数精确给出，递推在整数上计算。",
+      "credit": "Mike Sheppard 于 2025 年 3 月 5 日在 OEIS A381737 第 2 版提出递推。Omar E. Pol 在第 24 版将其编号为第 2 条猜想。第 28 版保留原公式及 Jinyuan Wang 的有限检验。Haobo Ma 与 Wenlin Zhang 给出了书面证明，见 Zenodo 第 3 版第 3 节第 4 页定理 3 和式 (11)–(13)，DOI 10.5281/zenodo.23957586。TrureTuring 的完整 Lean 证明为固定提交 dd00a190971a4162f6412ee7601c5951db55ab4e 的 HermiteTieRecurrence.result。",
+      "motivation": "物理学家型 Hermite 多项式中恰有两个系数绝对值并列最大，由此确定一个阶数序列。猜想用前五个入列阶数描述后续项。",
+      "statement": "设 $H_k$ 是物理学家约定下的 $k$ 阶 Hermite 多项式。将恰有两个指数使 $|[x^j]H_k|$ 在 $0\\le j\\le k$ 上达到最大值的所有非负阶数 $k$ 按递增顺序排列。用 $a(n)$ 表示第 $n$ 项。第 2 条猜想断言每个正整数索引都有一项，且对每个整数 $n\\ge 6$，\n\n$$\na(n)=a(n-1)+2a(n-2)-2a(n-3)-a(n-4)+a(n-5).\n$$",
+      "title": "Sheppard 的 Hermite 系数并列最大递推猜想（OEIS A381737 第 2 条猜想）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-215058-9123-SheppardA381737HermiteTieRecurrence",
+  "review_scope": {
+    "boundary_cases": "Order zero has only the single exponent zero. The first valid recurrence index is six, where the last lag evaluates a(1). The coefficient comparison includes both parities.",
+    "correspondence": {
+      "conclusion": "For every integer n≥6, the nth qualifying order equals the specified integer linear combination of the five preceding qualifying orders.",
+      "correspondence": "The three Hermite definitions preserve the coefficient formula and the exact tie predicate. The quantifiers and unique positive indexing identify the actual enumerated sequence. The recurrence applies to that same witness.",
+      "definitions": "The finite sum uses the physicists’ normalization from DLMF 18.5.13. Exactly two distinct exponents maximize the absolute value across the entire coefficient row.",
+      "hypotheses": "The original parameter is any nonnegative order. The one-based enumeration is exhaustive and strictly increasing. The recurrence starts where all five lags are positive.",
+      "reviewer": "site-review-CqvEoDBPwPbyBDAd7LwZzxygaGXnjkjg_V2WgERp4lQ",
+      "scope": "The complete Conjecture 2 in OEIS A381737 revision 28. Conjecture 1 states the explicit closed form and Conjecture 3 states the ordinary generating function.",
+      "source_statement": "Mike Sheppard, OEIS A381737, revision 28, sequence name %N, offset %O and Conjecture 2 in %F. The recurrence first appears in Sheppard’s revision 2."
+    },
+    "dependencies": "Mathlib finite sums, factorials, polynomials, coefficient order and absolute values, and Lean integer arithmetic. The independent proof check imports the four fixed TrureTuring Hermite modules.",
+    "domains": "Natural-number polynomial orders and exponents, rational polynomial coefficients with absolute values, and positive integer indices with integer recurrence arithmetic.",
+    "nonvacuity": "H₈ gives a tie at exponents 2 and 4. Sheppard’s initial terms 8, 13, 34, 43, 76, 89 give the n=6 instance.",
+    "preparer": "site-publication-9abb572d39d19401acde5319e934e3918777fecb",
+    "reviewer": "site-review-CqvEoDBPwPbyBDAd7LwZzxygaGXnjkjg_V2WgERp4lQ",
+    "source_sha256": "dc75cac5f1379c3b1e4770e0210d8281ac1031d6d1ca3ed8ae866970449527df",
+    "target_digest": "4d64a5c6ee363279dc7c5c3e96aae974e6aaaa05a1ee1e613e5f739edcdda393"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mike Sheppard"
+    ],
+    "locator": "Revision 28, second conjecture in %F. See %N for the sequence, %O for the offset 1,1, %S/%T/%U and %H for the samples, and %e for the H₆ and H₈ examples.",
+    "path": "README.md",
+    "prior_credit": "Sheppard gave the sequence and recurrence. His table gives 70 terms. Jinyuan Wang reported finite agreement on 9 March 2025. The TrureTuring project formalized the complete conjecture in HermiteTieRecurrence.result, using its formalized Conjecture 1 enumeration in HermiteAbsoluteTieOrders.result.",
+    "revision": "9abb572d39d19401acde5319e934e3918777fecb",
+    "sha256": "dc75cac5f1379c3b1e4770e0210d8281ac1031d6d1ca3ed8ae866970449527df"
+  },
+  "source_digest": "dc75cac5f1379c3b1e4770e0210d8281ac1031d6d1ca3ed8ae866970449527df",
+  "sources": {
+    "README.md": {
+      "sha256": "dc75cac5f1379c3b1e4770e0210d8281ac1031d6d1ca3ed8ae866970449527df"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.Algebra.Polynomial.Coeff\nimport Mathlib.Algebra.Order.Ring.Abs\n\nopen Finset\n\n/-- The physicists' Hermite polynomial of order `k` over the rationals. -/\nnoncomputable def a381737Hermite (k : ℕ) : Polynomial ℚ :=\n  ∑ r ∈ range (k / 2 + 1), Polynomial.monomial (k - 2 * r)\n    ((-1 : ℚ) ^ r * k.factorial * 2 ^ (k - 2 * r) /\n      (r.factorial * (k - 2 * r).factorial))\n\n/-- The coefficient at exponent `j` attains the absolute maximum in the full row. -/\ndef a381737IsAbsMax (k j : ℕ) : Prop :=\n  j ≤ k ∧ ∀ i : ℕ, i ≤ k →\n    |(a381737Hermite k).coeff i| ≤ |(a381737Hermite k).coeff j|\n\n/-- Exactly two distinct exponents attain that maximum. -/\ndef a381737HasExactlyTwo (k : ℕ) : Prop :=\n  ∃ u v : ℕ, u < v ∧ ∀ j : ℕ, a381737IsAbsMax k j ↔ j = u ∨ j = v\n\n/-- OEIS A381737 Conjecture 2 for the increasing, exhaustive enumeration from index 1. -/\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℤ → ℕ,\n    (∀ n : ℤ, 1 ≤ n → 0 < a n) ∧\n    (∀ n m : ℤ, 1 ≤ n → n < m → a n < a m) ∧\n    (∀ k : ℕ, a381737HasExactlyTwo k ↔ ∃! n : ℤ, 1 ≤ n ∧ k = a n) ∧\n    ∀ n : ℤ, 6 ≤ n →\n      (a n : ℤ) = (a (n - 1) : ℤ) + 2 * (a (n - 2) : ℤ) -\n        2 * (a (n - 3) : ℤ) - (a (n - 4) : ℤ) + (a (n - 5) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "4d64a5c6ee363279dc7c5c3e96aae974e6aaaa05a1ee1e613e5f739edcdda393"
+  },
+  "target_id": "proposition"
+}

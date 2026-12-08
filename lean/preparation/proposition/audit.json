@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k=0 the range has one member, giving H₀=1. Odd and even orders both use the same finite expansion.",
+      "clause": "physicists-hermite",
+      "conclusion": "Each permitted summand contributes the stated rational coefficient at exponent k−2r. Remaining exponents have coefficient zero.",
+      "definitions": "DLMF 18.5.13 expands the physicists’ H_k as exactly this finite sum. Its coefficient at exponent k−2r is the alternating factorial expression over the rationals.",
+      "dependencies": "Mathlib natural factorial, finite sums, rational powers, and polynomial monomials and coefficients.",
+      "hypotheses": "The bound on r keeps k−2r nonnegative. Both factorials in each denominator are positive.",
+      "nonvacuity": "For k=8, the ratios and signs yield coefficients −13440 and 13440 at exponents 2 and 4, as in the OEIS example.",
+      "quantifiers": "The order k is arbitrary in the natural numbers. The sum index r runs from zero through floor(k/2), inclusive.",
+      "scope_and_credit": "OEIS A381737 names Hermite polynomials and gives H₆ and H₈ examples. NIST DLMF 18.5.13 fixes the physicists’ normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 only exponent zero is eligible. The leading coefficient of H_k is 2^k, which is positive, so parity-zero coefficients cannot reach the maximum.",
+      "clause": "exact-absolute-maximum-tie",
+      "conclusion": "The order qualifies exactly when the absolute maximum is attained at two exponents.",
+      "definitions": "The maximizing predicate compares absolute values of coefficients. The ordered pair u<v supplies two distinct maximizing exponents, and the biconditional gives their exact set.",
+      "dependencies": "The exact polynomial definition and Mathlib rational absolute value and order.",
+      "hypotheses": "The polynomial is the physicists’ H_k over the rationals. Coefficients that vanish by parity are part of the comparison.",
+      "nonvacuity": "At k=6, exponent 2 alone attains the maximum. At k=8, precisely exponents 2 and 4 attain it with equal absolute values.",
+      "quantifiers": "Every candidate exponent lies between zero and k and is compared with every exponent in the same full row.",
+      "scope_and_credit": "Mike Sheppard, OEIS A381737, revision 28, sequence name %N, offset %O and Conjecture 2 in %F. The recurrence first appears in Sheppard’s revision 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target places conditions on a at positive indices. H₀=1 gives a unique maximum and so zero is outside the enumerated orders.",
+      "clause": "one-based-exhaustive-enumeration",
+      "conclusion": "Each qualifying order occurs once in the increasing list, and a value exists for every positive index.",
+      "definitions": "The offset 1,1 starts the sequence at index one. The witness is a total integer-indexed function whose positive restriction enumerates the qualifying orders.",
+      "dependencies": "Natural-number orders, positive integer indices, strict order and unique existence.",
+      "hypotheses": "Strict increase on positive indices gives injectivity there. The exact membership biconditional therefore prevents omission and extra orders.",
+      "nonvacuity": "The source lists a(1)=8 and a(2)=13. Direct evaluation shows an exact tie for both orders.",
+      "quantifiers": "The enumeration is defined at all positive integer indices and membership is tested at every natural-number order, including zero.",
+      "scope_and_credit": "Mike Sheppard, OEIS A381737, revision 28, sequence name %N, offset %O and Conjecture 2 in %F. The recurrence first appears in Sheppard’s revision 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=6 the last lag is the first term a(1), and the assertion continues for every larger index.",
+      "clause": "fifth-lag-recurrence",
+      "conclusion": "The target has exactly the five coefficients 1, 2, −2, −1, 1 in order and asserts equality with a(n).",
+      "definitions": "Each sequence term is cast to an integer before any coefficient, addition or subtraction on the right-hand side.",
+      "dependencies": "Integer casts and exact ring operations. The fixed Lean proof uses the exhaustive Conjecture 1 formula and checks the recurrence by ring normalization.",
+      "hypotheses": "At n≥6 every lagged index is at least one. This is the domain imposed by the one-based offset and the fifth lag.",
+      "nonvacuity": "At n=6 the source terms give 76 + 2·43 − 2·34 − 13 + 8 = 89. All 65 recurrence instances in Sheppard’s 70-term table agree.",
+      "quantifiers": "The recurrence holds for every integer n≥6, using the same sequence whose membership and order are asserted above.",
+      "scope_and_credit": "Mike Sheppard, OEIS A381737, revision 28, sequence name %N, offset %O and Conjecture 2 in %F. The recurrence first appears in Sheppard’s revision 2. Ma and Zhang, Zenodo v3, §3, p. 4, equation (13), explicitly state the same starting bound and recurrence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3f8f67655cec9ef25572848af13574f1647acc7e9291f9b5fc6a61781da83cd9",
+  "repository": "lean4human/L4H-20261208-215058-9123-SheppardA381737HermiteTieRecurrence",
+  "reviewer_operation": "site-review-CqvEoDBPwPbyBDAd7LwZzxygaGXnjkjg_V2WgERp4lQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the fixed OEIS entry and revision history, DLMF 18.5.13, the frozen manuscript, both published translations, and the frozen Target.lean. The target preserves the physicists’ normalization, exact two-way tie over the full row, and increasing exhaustive indexing from one. The fifth-lag recurrence uses the same sequence at every valid index n≥6, over the integers. The later written proof is Ma and Zhang v3, §3, p. 4, Theorem 3 and equation (13). Lean 4.35.0 independently accepted the pinned TrureTuring theorem for the entire frozen proposition.",
+  "source_digest": "dc75cac5f1379c3b1e4770e0210d8281ac1031d6d1ca3ed8ae866970449527df",
+  "target_id": "proposition"
+}
