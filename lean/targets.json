@@ -24,6 +24,30 @@
           "value": "递推式把正交多项式族中由系数并列最大这一条件选出的阶数联系起来。从前五个满足条件的阶数即可推出下一个。"
         }
       },
+      "review": {
+        "boundary_cases": "Order zero has only the single exponent zero. The first valid recurrence index is six, where the last lag evaluates a(1). The coefficient comparison includes both parities.",
+        "correspondence": {
+          "conclusion": "For every integer n≥6, the nth qualifying order equals the specified integer linear combination of the five preceding qualifying orders.",
+          "correspondence": "The three Hermite definitions preserve the coefficient formula and the exact tie predicate. The quantifiers and unique positive indexing identify the actual enumerated sequence. The recurrence applies to that same witness.",
+          "definitions": "The finite sum uses the physicists’ normalization from DLMF 18.5.13. Exactly two distinct exponents maximize the absolute value across the entire coefficient row.",
+          "hypotheses": "The original parameter is any nonnegative order. The one-based enumeration is exhaustive and strictly increasing. The recurrence starts where all five lags are positive.",
+          "reviewer": "site-review-CqvEoDBPwPbyBDAd7LwZzxygaGXnjkjg_V2WgERp4lQ",
+          "scope": "The complete Conjecture 2 in OEIS A381737 revision 28. Conjecture 1 states the explicit closed form and Conjecture 3 states the ordinary generating function.",
+          "source_statement": "Mike Sheppard, OEIS A381737, revision 28, sequence name %N, offset %O and Conjecture 2 in %F. The recurrence first appears in Sheppard’s revision 2."
+        },
+        "dependencies": "Mathlib finite sums, factorials, polynomials, coefficient order and absolute values, and Lean integer arithmetic. The independent proof check imports the four fixed TrureTuring Hermite modules.",
+        "domains": "Natural-number polynomial orders and exponents, rational polynomial coefficients with absolute values, and positive integer indices with integer recurrence arithmetic.",
+        "evidence": {
+          "audit_sha256": "28c13e9ab25b2945fb72340dffc0f0b273f8894c19fdf10af3770d98e89d313f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3f8f67655cec9ef25572848af13574f1647acc7e9291f9b5fc6a61781da83cd9"
+        },
+        "nonvacuity": "H₈ gives a tie at exponents 2 and 4. Sheppard’s initial terms 8, 13, 34, 43, 76, 89 give the n=6 instance.",
+        "preparer": "site-publication-9abb572d39d19401acde5319e934e3918777fecb",
+        "reviewer": "site-review-CqvEoDBPwPbyBDAd7LwZzxygaGXnjkjg_V2WgERp4lQ",
+        "source_sha256": "dc75cac5f1379c3b1e4770e0210d8281ac1031d6d1ca3ed8ae866970449527df",
+        "target_digest": "4d64a5c6ee363279dc7c5c3e96aae974e6aaaa05a1ee1e613e5f739edcdda393"
+      },
       "source": {
         "authors": [
           "Mike Sheppard"
@@ -34,7 +58,7 @@
         "revision": "9abb572d39d19401acde5319e934e3918777fecb",
         "sha256": "dc75cac5f1379c3b1e4770e0210d8281ac1031d6d1ca3ed8ae866970449527df"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4d64a5c6ee363279dc7c5c3e96aae974e6aaaa05a1ee1e613e5f739edcdda393"
     }
   }
