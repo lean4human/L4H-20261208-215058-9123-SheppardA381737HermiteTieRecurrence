@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-215058-9123-SheppardA381737HermiteTieRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "List in increasing order all nonnegative orders $k$ of the physicists’ Hermite polynomials $H_k$ for which exactly two exponents attain the maximum of $|[x^j]H_k|$ over $0\\le j\\le k$. Let $a(n)$ denote the $n$th element of this list. Conjecture 2 asserts that the list has an element at every positive index and that for every integer $n\\ge 6$,\n\n$$\na(n)=a(n-1)+2a(n-2)-2a(n-3)-a(n-4)+a(n-5).\n$$",
+          "title": "Sheppard’s recurrence conjecture for Hermite coefficient ties (OEIS A381737, Conjecture 2)",
+          "value": "The recurrence relates the orders singled out by an exact coefficient tie in a family of orthogonal polynomials. It determines each later qualifying order from the previous five."
+        },
+        "zh": {
+          "statement": "设 $H_k$ 是物理学家约定下的 $k$ 阶 Hermite 多项式。将恰有两个指数使 $|[x^j]H_k|$ 在 $0\\le j\\le k$ 上达到最大值的所有非负阶数 $k$ 按递增顺序排列。用 $a(n)$ 表示第 $n$ 项。第 2 条猜想断言每个正整数索引都有一项，且对每个整数 $n\\ge 6$，\n\n$$\na(n)=a(n-1)+2a(n-2)-2a(n-3)-a(n-4)+a(n-5).\n$$",
+          "title": "Sheppard 的 Hermite 系数并列最大递推猜想（OEIS A381737 第 2 条猜想）",
+          "value": "递推式把正交多项式族中由系数并列最大这一条件选出的阶数联系起来。从前五个满足条件的阶数即可推出下一个。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mike Sheppard"
+        ],
+        "locator": "Revision 28, second conjecture in %F. See %N for the sequence, %O for the offset 1,1, %S/%T/%U and %H for the samples, and %e for the H₆ and H₈ examples.",
+        "path": "README.md",
+        "prior_credit": "Sheppard gave the sequence and recurrence. His table gives 70 terms. Jinyuan Wang reported finite agreement on 9 March 2025. The TrureTuring project formalized the complete conjecture in HermiteTieRecurrence.result, using its formalized Conjecture 1 enumeration in HermiteAbsoluteTieOrders.result.",
+        "revision": "9abb572d39d19401acde5319e934e3918777fecb",
+        "sha256": "dc75cac5f1379c3b1e4770e0210d8281ac1031d6d1ca3ed8ae866970449527df"
+      },
+      "state": "preparing",
+      "target_digest": "4d64a5c6ee363279dc7c5c3e96aae974e6aaaa05a1ee1e613e5f739edcdda393"
+    }
+  }
 }
